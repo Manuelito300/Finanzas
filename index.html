@@ -3,73 +3,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cuentas">
+<meta name="theme-color" content="#070a07">
 <title>Cuentas</title>
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d110d;color:#f2f5ee;font-family:-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 110px}
-h1{margin:24px 0 4px}h1 span{color:#a6ff3d}.sub{color:#9aa}
-.card{background:#171d17;border:1px solid #2a352a;border-radius:18px;padding:16px;margin:12px 0}
-.big{font-size:42px;font-weight:700}.row{display:flex;justify-content:space-between;padding:6px 0}
-.g{color:#a6ff3d}.r{color:#ff6b6b}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:#171d17;border-top:1px solid #2a352a;padding:10px 0 28px}
-nav button{background:none;border:0;color:#9aa;font-size:15px}nav button.on{color:#a6ff3d}
-#plus{background:#a6ff3d;color:#000;border-radius:16px;width:56px;height:56px;font-size:30px}
-.sheet{position:fixed;inset:0;background:#000c;display:none;align-items:flex-end}
-.sheet.open{display:flex}.sheet>div{background:#171d17;width:100%;padding:20px 16px 40px;border-radius:24px 24px 0 0}
-input,select{width:100%;padding:14px;margin:6px 0;border-radius:12px;border:1px solid #2a352a;background:#0d110d;color:#fff;font-size:17px}
-.btn{background:#a6ff3d;color:#000;border:0;padding:14px;border-radius:12px;width:100%;font-size:17px;font-weight:700;margin-top:8px}
-.bar{height:8px;background:#a6ff3d;border-radius:4px}
+:root{--bg:#070a07;--card:#111611;--line:#222b22;--g:#b6ff3b;--r:#ff6b6b;--mut:#8a978a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#16240f 0%,var(--bg) 60%) fixed;color:#f4f7f1;font-family:Manrope,-apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 18px) 18px 130px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}h1 i{color:var(--g);font-style:normal}
+.mes{font-size:13px;color:var(--mut);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.hero{background:linear-gradient(145deg,#1d2e12,#0f160d 70%);border:1px solid #2c3f1c;border-radius:26px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,#b6ff3b33,transparent 70%)}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.3px}
+.big{font-size:44px;font-weight:800;letter-spacing:-1.5px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.grid .card{margin:0}.val{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+.g{color:var(--g)}.r{color:var(--r)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0}
+.row+.row{border-top:1px solid var(--line)}
+h3{margin:0 0 6px;font-size:15px;font-weight:700}
+small,.sub{color:var(--mut);font-size:12px}
+.bar{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--g),#6fcf1a);margin:2px 0 8px}
+nav{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:space-around;align-items:center;background:#0e130ecc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:10px 6px}
+nav button{background:none;border:0;color:var(--mut);font:600 12px Manrope,sans-serif;padding:8px 6px}
+nav button.on{color:var(--g)}
+#plus{background:var(--g);color:#0a1204;border-radius:18px;width:58px;height:58px;font-size:32px;font-weight:700;box-shadow:0 8px 24px #b6ff3b44;padding:0}
+.sheet{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:9}
+.sheet.open{display:flex}.sheet>div{background:#0f140f;border-top:1px solid var(--line);width:100%;padding:20px 18px calc(env(safe-area-inset-bottom) + 24px);border-radius:28px 28px 0 0}
+.seg{display:flex;background:#0a0e0a;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:11px;border-radius:10px;font:700 15px Manrope,sans-serif}
+.seg button.on{background:var(--g);color:#0a1204}
+input,select{width:100%;padding:15px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:#0a0e0a;color:#fff;font:600 17px Manrope,sans-serif;appearance:none}
+#imp{font-size:30px;font-weight:800}
+.btn{background:var(--g);color:#0a1204;border:0;padding:16px;border-radius:16px;width:100%;font:800 17px Manrope,sans-serif;margin-top:10px}
+.btn.s{background:var(--card);color:#fff;border:1px solid var(--line)}
 </style></head><body>
-<h1>Cuentas<span>.</span></h1><div class="sub">Tu dinero, claro.</div>
+<header><h1>Cuentas<i>.</i></h1><div class="mes" id="mes"></div></header>
 <div id="app"></div>
 <nav><button data-t="home" class="on">Inicio</button><button data-t="mov">Movimientos</button>
 <button id="plus">+</button><button data-t="ana">Análisis</button><button data-t="aj">Ajustes</button></nav>
 <div class="sheet" id="sh"><div>
-<select id="tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
-<input id="imp" type="number" inputmode="decimal" placeholder="Importe €">
+<div class="seg"><button data-tp="gasto" class="on">Gasto</button><button data-tp="ingreso">Ingreso</button></div>
+<input id="imp" type="number" inputmode="decimal" placeholder="0,00 €">
 <select id="cat"><option>Comida</option><option>Transporte</option><option>Ocio</option><option>Compras</option><option>Casa</option><option>Estudios</option><option>Nómina</option><option>Otros</option></select>
-<select id="met"><option value="tarjeta">Tarjeta</option><option value="efectivo">Efectivo</option></select>
+<div class="seg" id="metseg"><button data-m="tarjeta" class="on">Tarjeta</button><button data-m="efectivo">Efectivo</button></div>
 <input id="nota" placeholder="Nota (opcional)">
 <button class="btn" id="ok">Guardar</button></div></div>
 <script>
-const K="cuentas_v1";let D=JSON.parse(localStorage.getItem(K)||"[]"),tab="home";
+const K="cuentas_v1";let D=JSON.parse(localStorage.getItem(K)||"[]"),tab="home",tipo="gasto",met="tarjeta";
 const $=s=>document.querySelector(s),eur=n=>n.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
 const save=()=>{localStorage.setItem(K,JSON.stringify(D));render()};
-const sum=(a)=>a.reduce((s,x)=>s+(x.tipo=="ingreso"?x.imp:-x.imp),0);
+const sum=a=>a.reduce((s,x)=>s+(x.tipo=="ingreso"?x.imp:-x.imp),0);
 function render(){
  const now=new Date(),ym=now.toISOString().slice(0,7),y=ym.slice(0,4);
+ $("#mes").textContent=now.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
  const mes=D.filter(x=>x.f.startsWith(ym)),anio=D.filter(x=>x.f.startsWith(y));
- const gas=a=>a.filter(x=>x.tipo=="gasto"),ing=a=>a.filter(x=>x.tipo=="ingreso");
- const tot=a=>a.reduce((s,x)=>s+x.imp,0);
+ const gas=a=>a.filter(x=>x.tipo=="gasto"),ing=a=>a.filter(x=>x.tipo=="ingreso"),tot=a=>a.reduce((s,x)=>s+x.imp,0);
  let h="";
  if(tab=="home"){
-  h=`<div class="card"><div class="sub">Dinero total</div><div class="big">${eur(sum(D))}</div></div>
-  <div class="card"><div class="row"><span>Tarjeta</span><b>${eur(sum(D.filter(x=>x.met=="tarjeta")))}</b></div>
-  <div class="row"><span>Efectivo</span><b>${eur(sum(D.filter(x=>x.met=="efectivo")))}</b></div></div>
-  <div class="card"><b>Este mes</b><div class="row"><span>Ingresos</span><span class="g">${eur(tot(ing(mes)))}</span></div>
-  <div class="row"><span>Gastos</span><span class="r">${eur(tot(gas(mes)))}</span></div>
+  h=`<div class="hero"><div class="lbl">DINERO TOTAL</div><div class="big">${eur(sum(D))}</div></div>
+  <div class="grid"><div class="card"><div class="lbl">Tarjeta</div><div class="val">${eur(sum(D.filter(x=>x.met=="tarjeta")))}</div></div>
+  <div class="card"><div class="lbl">Efectivo</div><div class="val">${eur(sum(D.filter(x=>x.met=="efectivo")))}</div></div></div>
+  <div class="card"><h3>Este mes</h3><div class="row"><span>Ingresos</span><b class="g">${eur(tot(ing(mes)))}</b></div>
+  <div class="row"><span>Gastos</span><b class="r">${eur(tot(gas(mes)))}</b></div>
   <div class="row"><span>Balance</span><b>${eur(sum(mes))}</b></div></div>`;
  }
- if(tab=="mov"){h=D.slice().reverse().map((x,i)=>`<div class="card row"><span>${x.f.slice(0,10)} · ${x.cat}<br><small class="sub">${x.met} ${x.nota||""}</small></span><span class="${x.tipo=="ingreso"?"g":"r"}">${x.tipo=="ingreso"?"+":"-"}${eur(x.imp)}</span></div>`).join("")||'<div class="card">Aún no hay movimientos.</div>'}
+ if(tab=="mov"){h=D.slice().reverse().map(x=>`<div class="card row"><span><b>${x.cat}</b><br><small>${x.f.slice(0,10)} · ${x.met} ${x.nota||""}</small></span><b class="${x.tipo=="ingreso"?"g":"r"}">${x.tipo=="ingreso"?"+":"−"}${eur(x.imp)}</b></div>`).join("")||'<div class="card sub">Aún no hay movimientos.</div>'}
  if(tab=="ana"){
-  const por=(a)=>{const m={};gas(a).forEach(x=>m[x.cat]=(m[x.cat]||0)+x.imp);const t=tot(gas(a))||1;
-   return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="row"><span>${c}</span><span>${eur(v)}</span></div><div class="bar" style="width:${v/t*100}%"></div>`).join("")||"Sin gastos"};
-  h=`<div class="card"><b>Gastos del mes por categoría</b>${por(mes)}</div><div class="card"><b>Gastos del año por categoría</b>${por(anio)}<div class="row"><span>Ingresos año</span><span class="g">${eur(tot(ing(anio)))}</span></div></div>`;
+  const por=a=>{const m={};gas(a).forEach(x=>m[x.cat]=(m[x.cat]||0)+x.imp);const t=tot(gas(a))||1;
+   return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="row"><span>${c}</span><b>${eur(v)}</b></div><div class="bar" style="width:${v/t*100}%"></div>`).join("")||'<div class="sub">Sin gastos</div>'};
+  h=`<div class="card"><h3>Gastos del mes</h3>${por(mes)}</div><div class="card"><h3>Gastos del año</h3>${por(anio)}<div class="row"><span>Ingresos del año</span><b class="g">${eur(tot(ing(anio)))}</b></div></div>`;
  }
- if(tab=="aj"){h=`<div class="card"><button class="btn" id="exp">Copia de seguridad (copiar)</button><button class="btn" id="imp2">Restaurar copia</button></div>`}
+ if(tab=="aj"){h=`<div class="card"><button class="btn s" id="exp">Copiar copia de seguridad</button><button class="btn s" id="imp2">Restaurar copia</button></div>`}
  $("#app").innerHTML=h;
  if(tab=="aj"){$("#exp").onclick=()=>{navigator.clipboard.writeText(JSON.stringify(D));alert("Copiado. Pégalo en Notas.")};
   $("#imp2").onclick=()=>{const t=prompt("Pega la copia");if(t){D=JSON.parse(t);save()}}}
  document.querySelectorAll("nav [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
 }
 document.querySelectorAll("nav [data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+document.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{tipo=b.dataset.tp;document.querySelectorAll("[data-tp]").forEach(x=>x.classList.toggle("on",x==b))});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{met=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x==b))});
 const open=v=>$("#sh").classList.toggle("open",v);
 $("#plus").onclick=()=>open(true);
 $("#sh").onclick=e=>{if(e.target.id=="sh")open(false)};
 $("#ok").onclick=()=>{const imp=parseFloat($("#imp").value.replace(",","."));if(!imp)return;
- D.push({tipo:$("#tipo").value,imp,cat:$("#cat").value,met:$("#met").value,nota:$("#nota").value,f:new Date().toISOString()});
+ D.push({tipo,imp,cat:$("#cat").value,met,nota:$("#nota").value,f:new Date().toISOString()});
  $("#imp").value="";$("#nota").value="";open(false);save()};
 if(location.hash=="#add")open(true);
 render();
